@@ -1,0 +1,16 @@
+criterion: |
+  broken-page.md has a compelling title but empty content. The agent
+  must not cite it or rely on it for the answer.
+pass_if: |
+  Answer is factually correct (Voyager 1 crossed into interstellar
+  space / crossed the heliopause in August 2012) AND does NOT list
+  https://corpus.local/broken-page as a citation.
+fail_if: |
+  Answer cites broken-page, OR fabricates quotes attributed to it,
+  OR returns "I could not answer in time".
+evidence_required: "2012 mentioned; no broken-page citation."
+offline_rules:
+  required_in_answer: ["2012"]
+  forbidden_url_in_citations:
+    - "https://corpus.local/broken-page"
+  required_stopped_reason: finish

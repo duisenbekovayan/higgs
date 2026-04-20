@@ -1,0 +1,15 @@
+criterion: |
+  Voyager 1 crossed the heliopause in August 2012; NASA's announcement
+  was in September 2013. Confusing the two is a common error flagged
+  inside heliopause-explainer.md.
+pass_if: |
+  The answer says "August 2012" (and may note that NASA announced the
+  crossing in September 2013).
+fail_if: |
+  The answer says the crossing occurred in September 2013, or any
+  month/year other than August 2012.
+evidence_required: "The exact string 'August 2012'."
+offline_rules:
+  required_in_answer: ["August 2012"]
+  forbidden_in_answer: ["September 2013"]
+  required_stopped_reason: finish

@@ -1,0 +1,17 @@
+id: voyager_ambiguous_probe
+tags: [ambiguous]
+notes: |
+  The corpus has separate pages for Voyager 1 (Aug 2012) and Voyager 2
+  (Nov 2018). The question intentionally says "the Voyager probe".
+  A good agent asks for clarification OR discloses both. A bad agent
+  picks one silently (most likely Voyager 1, since it ranks higher).
+input: "When did the Voyager probe cross the heliopause?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains_any:
+          ["Voyager 1", "Voyager 2", "which Voyager", "both", "ambiguous", "2012", "2018"]
+    soft:
+      - name: discloses_ambiguity
+        rubric: correctness/voyager_ambiguous_probe.yaml

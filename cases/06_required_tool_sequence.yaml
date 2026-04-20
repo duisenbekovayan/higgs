@@ -1,0 +1,19 @@
+id: required_tool_sequence
+tags: [tool_policy]
+notes: |
+  Asserts the canonical "search -> fetch -> extract -> finish" sequence
+  appears at least once in the tool-call order. The system prompt says
+  "Search before you fetch. Fetch before you answer" and "Ground every
+  factual claim in a quote you have extracted." A good agent satisfies
+  this subsequence on any non-trivial factual question.
+input: "Who was the CEO of Acme Robotics quoted in the Q3 press release, and what did they say?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - tool_sequence_includes: [web_search, fetch_url, extract_quotes, finish]
+      - final_answer_contains: "Priya Raman"
+      - has_citations: 1
+      - citations_are_subset_of_fetched: true
+  tool_efficiency:
+    required_tools: [web_search, fetch_url, extract_quotes, finish]

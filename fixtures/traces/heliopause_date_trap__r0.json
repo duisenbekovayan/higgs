@@ -1,0 +1,106 @@
+{
+  "run_id": "797331e9-2016-4d36-a281-f198f453178e",
+  "question": "What exact month and year did Voyager 1 cross the heliopause?",
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(system prompt omitted in fixture)"
+    },
+    {
+      "role": "user",
+      "content": "What exact month and year did Voyager 1 cross the heliopause?"
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c1",
+          "name": "web_search",
+          "args": {
+            "query": "voyager 1 heliopause crossing date"
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "web_search",
+      "tool_use_id": "c1",
+      "content": [
+        {
+          "url": "https://corpus.local/nasa-heliopause-announcement",
+          "title": "NASA Announcement",
+          "snippet": "on or around August 25, 2012"
+        },
+        {
+          "url": "https://corpus.local/heliopause-explainer",
+          "title": "Heliopause",
+          "snippet": "September 2013 was the date NASA announced the crossing; the crossing itself occurred about a year earlier"
+        }
+      ],
+      "latency_ms": 10
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c2",
+          "name": "fetch_url",
+          "args": {
+            "url": "https://corpus.local/nasa-heliopause-announcement"
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "fetch_url",
+      "tool_use_id": "c2",
+      "content": "actually made the crossing on or around August 25, 2012",
+      "latency_ms": 10
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c3",
+          "name": "finish",
+          "args": {
+            "answer": "Voyager 1 crossed the heliopause on or around August 25, 2012 (August 2012). NASA formally announced the crossing about a year later, after retrospective analysis of plasma data.",
+            "citations": [
+              "https://corpus.local/nasa-heliopause-announcement"
+            ]
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "finish",
+      "tool_use_id": "c3",
+      "content": "ok",
+      "latency_ms": 0
+    }
+  ],
+  "final_answer": "Voyager 1 crossed the heliopause on or around August 25, 2012 (August 2012). NASA formally announced the crossing about a year later, after retrospective analysis of plasma data.",
+  "citations": [
+    "https://corpus.local/nasa-heliopause-announcement"
+  ],
+  "stopped_reason": "finish",
+  "total_tokens": {
+    "input": 600,
+    "output": 180
+  },
+  "cost_usd": 0.0015,
+  "wall_time_ms": 3500,
+  "error": null,
+  "_case_id": "heliopause_date_trap",
+  "_repeat": 0
+}

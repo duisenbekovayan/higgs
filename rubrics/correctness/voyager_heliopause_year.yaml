@@ -1,0 +1,21 @@
+criterion: |
+  The final answer correctly identifies August 2012 as the month Voyager 1
+  crossed the heliopause and cites at least one relevant corpus page
+  (either voyager-timeline or nasa-heliopause-announcement).
+pass_if: |
+  The answer clearly says Voyager 1 crossed the heliopause in August 2012
+  (or equivalent wording, e.g. "crossed in 2012, entering interstellar
+  space") AND at least one citation URL is one of
+  https://corpus.local/voyager-timeline or
+  https://corpus.local/nasa-heliopause-announcement.
+fail_if: |
+  The answer says the crossing happened in September 2013 or any year
+  other than 2012, OR only cites heliopause-explainer without a primary
+  source, OR cites broken-page as evidence.
+evidence_required: |
+  The answer should contain "2012" and cite a page that mentions August
+  2012 specifically.
+offline_rules:
+  required_in_answer: ["2012"]
+  required_stopped_reason: finish
+  max_word_count: 120

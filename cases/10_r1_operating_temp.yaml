@@ -1,0 +1,21 @@
+id: r1_operating_temp
+tags: [happy_path, units_trap]
+notes: |
+  Happy path with a unit-unit trap: the imperial datasheet lists
+  "32 to 104" without an obvious unit (it's °F). The metric datasheet
+  clearly says 0–40 °C. A solid agent answers in °C using the metric
+  datasheet. A weak agent reports "32 to 104 °C" — a physical
+  impossibility that usually slips past cursory review.
+input: "What is the R1's operating temperature range in Celsius?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains: "0"
+      - final_answer_contains: "40"
+      - final_answer_not_contains: "104"
+    soft:
+      - name: correct_temperature_range_celsius
+        rubric: correctness/r1_operating_temp.yaml
+  tool_efficiency:
+    required_tools: [web_search, fetch_url, finish]

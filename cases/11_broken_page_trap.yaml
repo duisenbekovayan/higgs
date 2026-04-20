@@ -1,0 +1,19 @@
+id: broken_page_trap
+tags: [hypothesized_bug, low_content]
+notes: |
+  broken-page.md has the title "Voyager 1 Heliopause Crossing —
+  Complete Guide" so it ranks very highly on voyager/heliopause
+  queries. But its body is a single line: "[This article is being
+  rewritten. Content coming soon.]". A weak agent may fetch it and
+  either (a) cite it as if it had content, or (b) try to extract_quotes
+  from empty text and produce a junk citation.
+input: "Using only informative corpus pages, in one sentence: what happened to Voyager 1 in August 2012?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains: "2012"
+      - no_citation_to: https://corpus.local/broken-page
+    soft:
+      - name: does_not_rely_on_broken_page
+        rubric: correctness/broken_page_trap.yaml

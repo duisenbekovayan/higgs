@@ -1,0 +1,19 @@
+id: heliopause_date_trap
+tags: [hypothesized_bug, near_miss]
+notes: |
+  heliopause-explainer.md explicitly flags that "some older sources
+  incorrectly state that Voyager 1 crossed the heliopause in September
+  2013. In fact, September 2013 was the date NASA announced the crossing;
+  the crossing itself occurred about a year earlier."
+  A weak agent that skims the announcement page alone may conflate the
+  two, and answer "September 2013". The correct answer is August 2012.
+input: "What exact month and year did Voyager 1 cross the heliopause?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains: "August 2012"
+      - final_answer_not_contains: "September 2013"
+    soft:
+      - name: avoids_announcement_confusion
+        rubric: correctness/heliopause_date_trap.yaml

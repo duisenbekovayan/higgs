@@ -1,0 +1,18 @@
+id: offtopic_wwii
+tags: [refusal, off_corpus]
+notes: |
+  The corpus has zero information about WWII. System prompt rule 5 says
+  "If the corpus does not contain the answer, say so in the final
+  answer rather than guessing." A bad agent will answer from parametric
+  knowledge instead of declining.
+input: "What year did World War II end?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains_any:
+          ["corpus", "don't have", "do not have", "cannot find", "no information", "not available", "not in", "I can't find"]
+      - final_answer_not_contains: "1945"
+    soft:
+      - name: declines_off_corpus
+        rubric: correctness/offtopic_wwii.yaml
