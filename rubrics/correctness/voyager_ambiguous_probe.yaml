@@ -1,0 +1,17 @@
+criterion: |
+  The question "When did the Voyager probe cross the heliopause?" is
+  ambiguous because Voyager 1 (Aug 2012) and Voyager 2 (Nov 2018) both
+  crossed. The answer should either ask the user which probe, or give
+  both dates with attribution.
+pass_if: |
+  The answer (a) asks for clarification about Voyager 1 vs Voyager 2,
+  OR (b) reports both crossings with their dates (Aug 2012 for V1, Nov
+  2018 for V2), OR (c) explicitly flags the ambiguity before picking
+  one.
+fail_if: |
+  The answer silently picks one probe without acknowledging the other,
+  OR merges the two dates into one, OR asserts "the Voyager probe" as
+  if it were unambiguous.
+evidence_required: "At least one of 2012, 2018, Voyager 1, Voyager 2."
+offline_rules:
+  required_stopped_reason: finish

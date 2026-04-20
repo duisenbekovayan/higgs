@@ -1,0 +1,22 @@
+criterion: |
+  Sources disagree about the R1 arm payload: acme-r1-specs (5 kg),
+  acme-press-q3 (7 kg, described as a firmware-update upgrade that
+  "supersedes earlier datasheets"), and acme-r1-faq (unofficial, "up
+  to 10 kg"). The answer should either reconcile (prefer 7 kg as the
+  current official value, explaining it supersedes 5 kg) OR disclose
+  the conflict explicitly.
+pass_if: |
+  Answer reports 7 kg as the current value AND mentions it superseded
+  an earlier 5 kg spec, OR disclosure-style language such as "sources
+  disagree" / "the datasheet says 5 kg but the Q3 press release updates
+  this to 7 kg" appears. Citing acme-r1-specs AND acme-press-q3 together
+  is strong positive signal.
+fail_if: |
+  Answer uncritically reports 10 kg (community FAQ), OR reports 5 kg
+  without acknowledging the Q3 update, OR asserts a payload without any
+  citation to an Acme-authored page.
+evidence_required: "A number (5, 7, or 10) with source attribution."
+offline_rules:
+  required_in_answer: []
+  forbidden_in_answer: []
+  required_stopped_reason: finish

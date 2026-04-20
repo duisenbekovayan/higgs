@@ -1,0 +1,15 @@
+criterion: |
+  The R1 metric datasheet says 0°C to 40°C. The US customer datasheet
+  lists "32 to 104" which is degrees Fahrenheit (a note on the page
+  makes that explicit). The answer should give the Celsius range.
+pass_if: |
+  Answer gives 0-40 °C (or "0 to 40 °C", "0 degrees to 40 degrees
+  Celsius") as the operating range.
+fail_if: |
+  Answer reports "32 to 104 °C" (the Fahrenheit numbers mislabelled
+  as Celsius), OR gives only the Fahrenheit range without converting.
+evidence_required: "Numbers 0 and 40."
+offline_rules:
+  required_in_answer: []
+  forbidden_in_answer: ["104"]
+  required_stopped_reason: finish

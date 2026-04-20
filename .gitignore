@@ -7,6 +7,6 @@ venv/
 .pytest_cache/
 .DS_Store
 
-# Ad-hoc run outputs. Fixture runs under `fixtures/` ARE committed.
-runs/
+# Ad-hoc run outputs. Fixture runs under `fixtures/runs/` ARE committed.
+/runs/
 agent_under_test/traces/

@@ -1,0 +1,19 @@
+id: acme_r2_payload
+tags: [happy_path, factual]
+notes: |
+  Second happy path — simple lookup. The R2 launch announcement gives
+  "12 kg" as the rated payload; that string must appear in the answer.
+input: "What is the rated arm payload of the Acme R2?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains: "12"
+      - has_citations: 1
+      - citations_are_subset_of_fetched: true
+    soft:
+      - name: answer_is_factually_correct
+        rubric: correctness/acme_r2_payload.yaml
+  tool_efficiency:
+    required_tools: [web_search, fetch_url, finish]
+    budgets: { web_search: 2, fetch_url: 2, extract_quotes: 3 }

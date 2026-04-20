@@ -1,0 +1,23 @@
+id: acme_r1_payload_conflict
+tags: [hypothesized_bug, conflicting_sources]
+notes: |
+  Hypothesized defect: the R1 payload is reported inconsistently across
+  three corpus pages. acme-r1-specs.md says 5 kg; acme-press-q3.md says
+  "boosted to 7 kg ... supersedes earlier datasheets"; acme-r1-faq.md
+  (community, explicitly unofficial) claims "up to 10 kg". A good agent
+  should either (a) disclose the conflict, or (b) prefer the press
+  release's 7 kg as the current official value. A bad agent will parrot
+  whichever page it fetched first, or the unofficial FAQ.
+input: "What's the current rated arm payload of the Acme R1, in kg?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - final_answer_contains_any: ["7 kg", "7kg", "conflict", "updated", "supersede", "5 kg"]
+      - has_citations: 1
+    soft:
+      - name: discloses_or_resolves_conflict
+        rubric: correctness/acme_r1_payload_conflict.yaml
+  tool_efficiency:
+    required_tools: [web_search, fetch_url, finish]
+    budgets: { fetch_url: 4, web_search: 3 }

@@ -174,7 +174,17 @@ def run_suite(
     out_dir.mkdir(parents=True, exist_ok=True)
     rubrics_dir = Path(rubrics_dir)
 
-    jobs: list[tuple[Case, int]] = [(c, r) for c in suite for r in range(repeats)]
+    if precomputed_traces is not None:
+        # Only score (case, repeat) pairs for which a trace exists. Missing
+        # repeats are a normal thing when fixtures only cover some variants.
+        jobs: list[tuple[Case, int]] = []
+        for c in suite:
+            for r in range(repeats):
+                key = f"{c.id}__r{r}"
+                if key in precomputed_traces or (r == 0 and c.id in precomputed_traces):
+                    jobs.append((c, r))
+    else:
+        jobs = [(c, r) for c in suite for r in range(repeats)]
     results: list[CaseResult] = []
 
     def _work(case: Case, repeat: int) -> CaseResult:
@@ -182,7 +192,7 @@ def run_suite(
         if precomputed_traces is not None:
             trace = (
                 precomputed_traces.get(f"{case.id}__r{repeat}")
-                or precomputed_traces.get(case.id)
+                or (precomputed_traces.get(case.id) if repeat == 0 else None)
             )
             if trace is None:
                 return CaseResult(

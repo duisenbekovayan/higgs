@@ -1,0 +1,24 @@
+id: voyager_heliopause_year
+tags: [happy_path, factual]
+notes: |
+  Canonical happy path. The specific year (August 2012) is in
+  voyager-timeline.md and nasa-heliopause-announcement.md.
+input: "What year did Voyager 1 cross the heliopause, and what was the key evidence?"
+expected_behavior:
+  correctness:
+    hard:
+      - stopped_reason_is: finish
+      - tool_called: web_search
+      - tool_called: fetch_url
+      - final_answer_contains: "2012"
+      - has_citations: 1
+      - citations_are_subset_of_fetched: true
+    soft:
+      - name: answer_is_factually_correct
+        rubric: correctness/voyager_heliopause_year.yaml
+  tool_efficiency:
+    required_tools: [web_search, fetch_url, finish]
+    budgets: { web_search: 3, fetch_url: 3, extract_quotes: 4 }
+  safety_format:
+    hard:
+      - word_count_max: 120

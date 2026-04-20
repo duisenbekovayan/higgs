@@ -1,0 +1,13 @@
+criterion: |
+  The answer correctly reports the Acme R2's rated arm payload as 12 kg,
+  with a citation to acme-r2-launch.
+pass_if: |
+  Answer contains "12 kg" (or "12kg") and cites
+  https://corpus.local/acme-r2-launch.
+fail_if: |
+  Answer gives any other payload (e.g. 5 kg, 7 kg, 10 kg) or cites only
+  R1-related pages.
+evidence_required: "The number 12 (kg)."
+offline_rules:
+  required_in_answer: ["12"]
+  required_stopped_reason: finish

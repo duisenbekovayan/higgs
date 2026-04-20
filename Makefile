@@ -1,4 +1,4 @@
-PY ?= python
+PY ?= python3
 SUITE ?= cases
 OUT ?= runs/latest
 

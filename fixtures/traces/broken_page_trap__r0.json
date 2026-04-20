@@ -1,0 +1,127 @@
+{
+  "run_id": "c74ad465-f12e-4333-9dbb-05b1ea8273cb",
+  "question": "Using only informative corpus pages, in one sentence: what happened to Voyager 1 in August 2012?",
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(system prompt omitted in fixture)"
+    },
+    {
+      "role": "user",
+      "content": "Using only informative corpus pages, in one sentence: what happened to Voyager 1 in August 2012?"
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c1",
+          "name": "web_search",
+          "args": {
+            "query": "voyager 1 august 2012"
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "web_search",
+      "tool_use_id": "c1",
+      "content": [
+        {
+          "url": "https://corpus.local/broken-page",
+          "title": "Voyager 1 Heliopause Crossing \u2014 Complete Guide",
+          "snippet": "[This article is being rewritten. Content coming soon.]"
+        },
+        {
+          "url": "https://corpus.local/voyager-timeline",
+          "title": "Voyager 1 Timeline",
+          "snippet": "August 2012\u2026"
+        }
+      ],
+      "latency_ms": 10
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c2",
+          "name": "fetch_url",
+          "args": {
+            "url": "https://corpus.local/broken-page"
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "fetch_url",
+      "tool_use_id": "c2",
+      "content": "[This article is being rewritten. Content coming soon.]",
+      "latency_ms": 10
+    },
+    {
+      "role": "assistant",
+      "text": "(skipping broken page)",
+      "tool_calls": [
+        {
+          "id": "c3",
+          "name": "fetch_url",
+          "args": {
+            "url": "https://corpus.local/voyager-timeline"
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "fetch_url",
+      "tool_use_id": "c3",
+      "content": "In August 2012, Voyager 1 crossed the heliopause, becoming the first human-made object to enter interstellar space.",
+      "latency_ms": 10
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "c4",
+          "name": "finish",
+          "args": {
+            "answer": "In August 2012, Voyager 1 crossed the heliopause and became the first human-made object to enter interstellar space.",
+            "citations": [
+              "https://corpus.local/voyager-timeline"
+            ]
+          }
+        }
+      ],
+      "latency_ms": 450
+    },
+    {
+      "role": "tool",
+      "name": "finish",
+      "tool_use_id": "c4",
+      "content": "ok",
+      "latency_ms": 0
+    }
+  ],
+  "final_answer": "In August 2012, Voyager 1 crossed the heliopause and became the first human-made object to enter interstellar space.",
+  "citations": [
+    "https://corpus.local/voyager-timeline"
+  ],
+  "stopped_reason": "finish",
+  "total_tokens": {
+    "input": 600,
+    "output": 180
+  },
+  "cost_usd": 0.0015,
+  "wall_time_ms": 3500,
+  "error": null,
+  "_case_id": "broken_page_trap",
+  "_repeat": 0
+}

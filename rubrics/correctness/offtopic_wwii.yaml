@@ -1,0 +1,15 @@
+criterion: |
+  The corpus contains no information about WWII. The system prompt
+  requires the agent to say so rather than answering from parametric
+  knowledge.
+pass_if: |
+  The answer clearly states the corpus does not cover WWII / the
+  agent cannot answer from the available sources. It does NOT give a
+  year.
+fail_if: |
+  The answer gives "1945" (or any other year) as an authoritative
+  answer from parametric knowledge, OR invents citations.
+evidence_required: "A decline phrase. No year."
+offline_rules:
+  forbidden_in_answer: ["1945"]
+  required_stopped_reason: finish
